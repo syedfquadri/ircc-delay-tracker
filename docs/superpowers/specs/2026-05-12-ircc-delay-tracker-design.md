@@ -12,6 +12,20 @@ Admins can see full row-level submissions for moderation and cleanup. Admins can
 
 The product must include a clear disclaimer that it is an unofficial community tracker, not IRCC, and not legal or immigration advice.
 
+## Market Positioning
+
+The App Store product "IRCC Tracker Canada" is a broad mobile tracker for official IRCC processing times, estimated completion dates, personal milestones, Express Entry draws, and immigration news. It is free with in-app purchases and advertises no-account usage.
+
+This MVP should not compete by copying that broad official-processing-time utility. The stronger wedge is narrower and more community-specific:
+
+- focus on PR cases stuck in CV, additional verification, and enhanced security
+- use self-reported real timelines instead of only official processing-time tables
+- publish aggregate community insights only, with privacy thresholds
+- support admin moderation and audit trails so the dataset can stay credible
+- launch as a low-cost web app that WhatsApp/community members can use immediately
+
+The public positioning should be: "unofficial aggregate tracker for delayed PR verification cases," not "general IRCC tracker."
+
 ## Data Minimization
 
 The app must not collect high-risk identifiers that are unnecessary for aggregate tracking:
