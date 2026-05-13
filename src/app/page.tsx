@@ -5,6 +5,7 @@ import { StatCard } from "@/components/stat-card";
 import { buildPublicAnalytics } from "@/lib/analytics/public-analytics";
 import { listPublicCaseRecords } from "@/lib/cases/queries";
 import { currentDateOnly } from "@/lib/date";
+import { getMarketPositioning } from "@/lib/positioning/market-positioning";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export default async function HomePage() {
     minimumGroupSize: 3,
     today: currentDateOnly()
   });
+  const positioning = getMarketPositioning();
 
   return (
     <main className="page-shell">
@@ -60,6 +62,24 @@ export default async function HomePage() {
       </section>
 
       <section className="content-band">
+        <div className="positioning-band">
+          <div>
+            <p className="eyebrow">Focused tracker</p>
+            <h2>{positioning.headline}</h2>
+            <p>{positioning.primaryAudience}</p>
+            <p>{positioning.summary}</p>
+          </div>
+          <div className="positioning-list">
+            {positioning.differentiators.map((item) => (
+              <div className="positioning-item" key={item}>
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="content-band">
         {analytics.visibility.canShowStats ? (
           <div className="two-column">
             <BarList title="By application type" values={analytics.applicationTypeCounts} />
@@ -77,9 +97,10 @@ export default async function HomePage() {
 
       <section className="content-band">
         <div className="notice">
-          This site is not affiliated with IRCC and does not provide legal or
-          immigration advice. Do not submit UCI, application number, passport
-          details, date of birth, address, full legal name, or uploaded documents.
+          This site is not affiliated with IRCC, does not provide legal or
+          immigration advice, and is not a replacement for official processing
+          times. Do not submit UCI, application number, passport details, date
+          of birth, address, full legal name, or uploaded documents.
         </div>
       </section>
     </main>

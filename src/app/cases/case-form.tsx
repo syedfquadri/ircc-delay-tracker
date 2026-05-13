@@ -17,6 +17,15 @@ export function CaseForm() {
 
   return (
     <form action={formAction} className="form-grid">
+      <div className="scope-callout span-2">
+        <strong>Use this for delayed PR verification cases.</strong>
+        <span>
+          Submit when the case is around CV, additional verification, enhanced
+          security, or related background/security review. This is not a general
+          official processing-time calculator.
+        </span>
+      </div>
+
       <div className="field">
         <label htmlFor="applicationType">Application type</label>
         <select id="applicationType" name="applicationType" required>
@@ -107,6 +116,15 @@ export function CaseForm() {
           placeholder="Visible only to you and admins. Do not include UCI, application number, passport details, DOB, address, or full legal name."
           rows={4}
         />
+      </div>
+
+      <div className="privacy-check span-2">
+        <strong>Before submitting</strong>
+        <ul>
+          <li>Use dates and broad timeline details only.</li>
+          <li>Do not enter UCI, application number, passport details, DOB, address, full legal name, or documents.</li>
+          <li>Public pages show aggregate stats only, not your alias or row-level timeline.</li>
+        </ul>
       </div>
 
       {state.message ? (

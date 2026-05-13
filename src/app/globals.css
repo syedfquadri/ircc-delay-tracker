@@ -172,6 +172,36 @@ h1 {
   max-width: 1120px;
 }
 
+.positioning-band {
+  align-items: start;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+}
+
+.positioning-band h2 {
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+
+.positioning-band p {
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.positioning-list {
+  display: grid;
+  gap: 10px;
+}
+
+.positioning-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -264,6 +294,33 @@ h1 {
   display: grid;
   gap: 16px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scope-callout,
+.privacy-check,
+.moderation-brief {
+  background: #eef7f4;
+  border: 1px solid #c0ded6;
+  border-radius: 8px;
+  color: var(--accent-strong);
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.scope-callout span,
+.moderation-brief span {
+  color: var(--muted);
+}
+
+.privacy-check ul {
+  color: var(--muted);
+  margin: 0;
+  padding-left: 18px;
+}
+
+.moderation-brief {
+  margin-bottom: 18px;
 }
 
 .field {
@@ -433,6 +490,7 @@ h1 {
   }
 
   .two-column,
+  .positioning-band,
   .form-grid {
     grid-template-columns: 1fr;
   }

@@ -47,6 +47,14 @@ export default async function AdminPage() {
         </div>
 
         <section className="panel">
+          <div className="moderation-brief">
+            <strong>Moderation focus</strong>
+            <span>
+              Keep rows that match delayed PR verification tracking. Flag broad
+              processing-time entries, duplicates, spam, sensitive identifiers,
+              and notes that could expose a person publicly if mishandled.
+            </span>
+          </div>
           <div className="table-like">
             <div className="table-row table-head">
               <span>Alias</span>
