@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogIn } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { Route } from "next";
 
 export function EmptyState({
@@ -15,12 +15,17 @@ export function EmptyState({
 }) {
   return (
     <div className="empty-state">
-      <h2>{title}</h2>
-      <p>{message}</p>
+      <div className="empty-icon" aria-hidden="true">
+        <ShieldCheck size={22} />
+      </div>
+      <div>
+        <h2>{title}</h2>
+        <p>{message}</p>
+      </div>
       {actionHref && actionLabel ? (
         <Link className="button-link" href={actionHref}>
-          <LogIn aria-hidden="true" size={18} />
           {actionLabel}
+          <ArrowRight aria-hidden="true" size={18} />
         </Link>
       ) : null}
     </div>

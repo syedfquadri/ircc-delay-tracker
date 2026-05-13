@@ -1,4 +1,12 @@
-import { Activity, Clock, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import {
+  Activity,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Database,
+  ShieldCheck
+} from "lucide-react";
 import { BarList } from "@/components/bar-list";
 import { EmptyState } from "@/components/empty-state";
 import { StatCard } from "@/components/stat-card";
@@ -20,13 +28,44 @@ export default async function HomePage() {
   return (
     <main className="page-shell">
       <section className="hero-band">
-        <div>
-          <p className="eyebrow">Unofficial community tracker</p>
-          <h1>Aggregate insight for PR cases stuck in verification</h1>
-          <p className="lede">
-            Track CV, additional verification, and enhanced security delays without
-            exposing individual timelines or personal identifiers.
-          </p>
+        <div className="hero-grid">
+          <div>
+            <p className="eyebrow">Unofficial community tracker</p>
+            <h1>Aggregate insight for PR cases stuck in verification</h1>
+            <p className="lede">
+              Track CV, additional verification, and enhanced security delays
+              without exposing individual timelines or personal identifiers.
+            </p>
+            <div className="hero-actions">
+              <Link className="button-link" href="/cases">
+                Submit your case
+                <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+              <Link className="button-link secondary" href="/login">
+                Sign in with Google
+              </Link>
+            </div>
+          </div>
+          <aside className="hero-panel" aria-label="Tracker scope">
+            <div className="hero-panel-head">
+              <Database aria-hidden="true" size={20} />
+              <strong>Community dataset scope</strong>
+            </div>
+            <dl>
+              <div>
+                <dt>Focus</dt>
+                <dd>PR verification delays, not broad IRCC wait-time lookup</dd>
+              </div>
+              <div>
+                <dt>Public data</dt>
+                <dd>Aggregate charts only, with privacy thresholds</dd>
+              </div>
+              <div>
+                <dt>Quality</dt>
+                <dd>Google login, audit logs, and admin moderation</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
 
@@ -76,6 +115,17 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="content-band">
+        <div className="promise-grid" aria-label="Privacy promises">
+          {positioning.publicPromises.map((promise) => (
+            <div className="promise-item" key={promise}>
+              <CheckCircle2 aria-hidden="true" size={20} />
+              <span>{promise}</span>
+            </div>
+          ))}
         </div>
       </section>
 
