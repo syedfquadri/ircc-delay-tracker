@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogIn } from "lucide-react";
+import type { Route } from "next";
 
 export function EmptyState({
   title,
@@ -9,7 +10,7 @@ export function EmptyState({
 }: {
   title: string;
   message: string;
-  actionHref?: string;
+  actionHref?: Route;
   actionLabel?: string;
 }) {
   return (

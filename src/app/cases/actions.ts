@@ -13,12 +13,6 @@ export type CaseFormState = {
   fieldErrors: Record<string, string>;
 };
 
-export const initialCaseFormState: CaseFormState = {
-  status: "idle",
-  message: "",
-  fieldErrors: {}
-};
-
 export async function createCaseAction(
   _previousState: CaseFormState,
   formData: FormData

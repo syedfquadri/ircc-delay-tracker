@@ -1,10 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import {
-  createCaseAction,
-  initialCaseFormState
-} from "./actions";
+import { createCaseAction, type CaseFormState } from "./actions";
+
+const initialCaseFormState: CaseFormState = {
+  status: "idle",
+  message: "",
+  fieldErrors: {}
+};
 
 export function CaseForm() {
   const [state, formAction, pending] = useActionState(
