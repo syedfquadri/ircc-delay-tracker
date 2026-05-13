@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { buildAuditMetadata } from "@/lib/audit/audit-log";
 import { getCurrentProfile } from "@/lib/auth/profile";
+import { localizedPath, supportedLocales } from "@/lib/i18n/locales";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 const allowedStatuses = new Set(["active", "flagged", "hidden", "deleted"]);
@@ -41,8 +42,14 @@ export async function moderateCaseAction(formData: FormData) {
     });
   }
 
-  revalidatePath("/admin");
-  revalidatePath("/");
+  revalidateLocalizedPath("/");
+  revalidateLocalizedPath("/admin");
+}
+
+function revalidateLocalizedPath(path: string) {
+  for (const locale of supportedLocales) {
+    revalidatePath(localizedPath(locale, path));
+  }
 }
 
 function stringValue(formData: FormData, key: string): string {

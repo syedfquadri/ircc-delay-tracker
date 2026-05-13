@@ -4,6 +4,13 @@ import { revalidatePath } from "next/cache";
 import { buildAuditMetadata } from "@/lib/audit/audit-log";
 import { validateCaseInput } from "@/lib/cases/case-validation";
 import { currentDateOnly } from "@/lib/date";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import {
+  localizedPath,
+  normalizeLocale,
+  supportedLocales,
+  type Locale
+} from "@/lib/i18n/locales";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
@@ -17,10 +24,12 @@ export async function createCaseAction(
   _previousState: CaseFormState,
   formData: FormData
 ): Promise<CaseFormState> {
+  const locale = localeFromFormData(formData);
+  const dictionary = getDictionary(locale);
   const supabase = await createServerSupabaseClient();
 
   if (!supabase) {
-    return errorState("Supabase is not configured yet.");
+    return errorState(dictionary.messages.actions.supabaseNotConfigured);
   }
 
   const {
@@ -28,15 +37,18 @@ export async function createCaseAction(
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return errorState("Sign in before submitting a case.");
+    return errorState(dictionary.messages.actions.signInRequired);
   }
 
-  const turnstile = await verifyTurnstileToken(
-    stringValue(formData, "cf-turnstile-response")
-  );
+  const turnstileToken = stringValue(formData, "cf-turnstile-response");
+  const turnstile = await verifyTurnstileToken(turnstileToken);
 
   if (!turnstile.success) {
-    return errorState(turnstile.message);
+    return errorState(
+      turnstileToken
+        ? dictionary.messages.actions.turnstileFailed
+        : dictionary.messages.actions.turnstileRequired
+    );
   }
 
   const validation = validateCaseInput(formDataToCaseInput(formData));
@@ -44,11 +56,11 @@ export async function createCaseAction(
   if (!validation.success) {
     return {
       status: "error",
-      message: "Check the highlighted fields.",
+      message: dictionary.messages.actions.checkFields,
       fieldErrors: Object.fromEntries(
         validation.errors.map((fieldError) => [
           fieldError.field,
-          fieldError.message
+          dictionary.validation.errors[fieldError.code]
         ])
       )
     };
@@ -82,7 +94,7 @@ export async function createCaseAction(
     .single();
 
   if (error || !createdCase) {
-    return errorState("Case could not be saved. Please retry.");
+    return errorState(dictionary.messages.actions.caseSaveFailed);
   }
 
   await supabase.from("case_audit_log").insert({
@@ -92,12 +104,12 @@ export async function createCaseAction(
     metadata: buildAuditMetadata({}, insertPayload)
   });
 
-  revalidatePath("/cases");
-  revalidatePath("/");
+  revalidateLocalizedPath("/");
+  revalidateLocalizedPath("/cases");
 
   return {
     status: "success",
-    message: "Case submitted. Public insights update only as aggregate data.",
+    message: dictionary.messages.actions.caseCreated,
     fieldErrors: {}
   };
 }
@@ -139,8 +151,8 @@ export async function completeCaseAction(formData: FormData) {
     });
   }
 
-  revalidatePath("/cases");
-  revalidatePath("/");
+  revalidateLocalizedPath("/");
+  revalidateLocalizedPath("/cases");
 }
 
 export async function deleteOwnCaseAction(formData: FormData) {
@@ -179,8 +191,8 @@ export async function deleteOwnCaseAction(formData: FormData) {
     });
   }
 
-  revalidatePath("/cases");
-  revalidatePath("/");
+  revalidateLocalizedPath("/");
+  revalidateLocalizedPath("/cases");
 }
 
 function formDataToCaseInput(formData: FormData) {
@@ -203,6 +215,16 @@ function formDataToCaseInput(formData: FormData) {
     completedDate: stringValue(formData, "completedDate"),
     privateNote: stringValue(formData, "privateNote")
   };
+}
+
+function localeFromFormData(formData: FormData): Locale {
+  return normalizeLocale(stringValue(formData, "locale"));
+}
+
+function revalidateLocalizedPath(path: string) {
+  for (const locale of supportedLocales) {
+    revalidatePath(localizedPath(locale, path));
+  }
 }
 
 function stringValue(formData: FormData, key: string): string {

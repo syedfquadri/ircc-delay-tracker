@@ -7,6 +7,7 @@ describe("getMarketPositioning", () => {
 
     expect(positioning.headline).toContain("PR verification");
     expect(positioning.primaryAudience).toContain("CV");
+    expect(positioning.primaryAudience).toContain("PNP");
     expect(positioning.primaryAudience).toContain("enhanced security");
   });
 
@@ -16,6 +17,7 @@ describe("getMarketPositioning", () => {
 
     expect(combinedPoints).toContain("self-reported");
     expect(combinedPoints).toContain("aggregate");
+    expect(combinedPoints).toContain("login-gated");
     expect(combinedPoints).toContain("not official processing-time tables");
     expect(combinedPoints).toContain("moderation");
   });
@@ -25,7 +27,7 @@ describe("getMarketPositioning", () => {
 
     expect(positioning.publicPromises).toEqual(
       expect.arrayContaining([
-        "No public aliases or row-level timelines",
+        "Public pages stay aggregate-only; member timelines are login-gated",
         "Minimum-count thresholds before filtered stats appear",
         "No UCI, application number, passport details, DOB, address, or documents"
       ])

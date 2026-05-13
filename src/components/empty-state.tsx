@@ -10,7 +10,7 @@ export function EmptyState({
 }: {
   title: string;
   message: string;
-  actionHref?: Route;
+  actionHref?: string;
   actionLabel?: string;
 }) {
   return (
@@ -23,7 +23,7 @@ export function EmptyState({
         <p>{message}</p>
       </div>
       {actionHref && actionLabel ? (
-        <Link className="button-link" href={actionHref}>
+        <Link className="button-link" href={actionHref as Route}>
           {actionLabel}
           <ArrowRight aria-hidden="true" size={18} />
         </Link>

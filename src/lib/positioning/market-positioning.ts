@@ -10,17 +10,17 @@ export function getMarketPositioning(): MarketPositioning {
   return {
     headline: "Delayed PR verification tracker",
     primaryAudience:
-      "For Express Entry and non-Express Entry PR applicants stuck around CV, additional verification, or enhanced security.",
+      "For Express Entry, PNP, and non-Express Entry PR applicants stuck around CV, additional verification, or enhanced security.",
     summary:
-      "A community dataset for hard-to-see verification delays, built from self-reported timelines and shown only as aggregate insight.",
+      "A free, open-source community dataset for hard-to-see verification delays, built from self-reported timelines and privacy-first moderation.",
     differentiators: [
       "Self-reported timelines from people in the same delayed verification situation",
-      "Aggregate community insight instead of public case browsing",
+      "Aggregate public insight with login-gated member timeline detail",
       "Not official processing-time tables or a general immigration news app",
-      "Moderation and audit trails to keep the dataset credible"
+      "Security-conscious moderation and audit trails to keep the dataset credible"
     ],
     publicPromises: [
-      "No public aliases or row-level timelines",
+      "Public pages stay aggregate-only; member timelines are login-gated",
       "Minimum-count thresholds before filtered stats appear",
       "No UCI, application number, passport details, DOB, address, or documents"
     ]

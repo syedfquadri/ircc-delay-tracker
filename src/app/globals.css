@@ -57,6 +57,56 @@ nav {
   font-size: 0.94rem;
 }
 
+.language-select {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent-strong);
+  display: inline-flex;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 9px;
+}
+
+.language-select-icon {
+  flex: 0 0 auto;
+}
+
+.language-select select {
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%) calc(100% - 15px)
+      50% / 5px 5px no-repeat,
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%) calc(100% - 10px)
+      50% / 5px 5px no-repeat,
+    transparent;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 34px;
+  padding: 0 26px 0 0;
+}
+
+.language-select select:focus {
+  outline: none;
+}
+
+.language-select:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.sr-only {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .page-shell {
   min-height: calc(100vh - 64px);
 }
@@ -564,6 +614,14 @@ h1 {
     flex-direction: column;
     gap: 8px;
     padding: 14px 20px;
+  }
+
+  .language-select {
+    width: 100%;
+  }
+
+  .language-select select {
+    width: 100%;
   }
 
   .hero-band,
